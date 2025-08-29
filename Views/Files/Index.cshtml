@@ -1,0 +1,11 @@
+﻿@{
+    ViewData["Title"] = "Files";
+}
+<div class="container">
+    <h2>Upload to Azure File Share (contracts)</h2>
+    <form asp-action="Upload" method="post" enctype="multipart/form-data" class="mt-3">
+        <input type="file" name="file" class="form-control mb-2" required />
+        <button class="btn btn-primary">Upload</button>
+        <a class="btn btn-secondary ms-2" asp-action="List">View All</a>
+    </form>
+</div>

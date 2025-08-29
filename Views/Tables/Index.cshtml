@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Tables";
+    var customers = (IEnumerable<ABC.Retail.StorageApp.Services.CustomerEntity>)ViewBag.Customers;
+    var products = (IEnumerable<ABC.Retail.StorageApp.Services.ProductEntity>)ViewBag.Products;
+}
+<div class="container">
+    <h2>Customers (Azure Table)</h2>
+    <table class="table table-striped">
+        <thead><tr><th>Name</th><th>Email</th><th>Partition</th><th>RowKey</th></tr></thead>
+        <tbody>
+            @foreach (var c in customers)
+            {
+                <tr><td>@c.Name</td><td>@c.Email</td><td>@c.PartitionKey</td><td>@c.RowKey</td></tr>
+            }
+        </tbody>
+    </table>
+
+    <h2>Products (Azure Table)</h2>
+    <table class="table table-striped">
+        <thead><tr><th>Title</th><th>Price</th><th>Partition</th><th>RowKey</th></tr></thead>
+        <tbody>
+            @foreach (var p in products)
+            {
+                <tr><td>@p.Title</td><td>@p.Price</td><td>@p.PartitionKey</td><td>@p.RowKey</td></tr>
+            }
+        </tbody>
+    </table>
+
+    <p class="text-muted">Tip: Opening this page once will auto-add 5+ sample rows if empty.</p>
+</div>
